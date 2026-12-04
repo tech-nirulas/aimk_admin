@@ -72,6 +72,7 @@ class ProductValidator {
     _thumbnailUrl: Yup.string().nullable(),
     // Metadata
     featured: Yup.boolean().default(false),
+    trending: Yup.boolean().default(false),
     bestSeller: Yup.boolean().default(false),
     newArrival: Yup.boolean().default(false),
 

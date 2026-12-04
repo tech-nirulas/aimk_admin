@@ -1,16 +1,16 @@
-# Graph Report - aimk_admin  (2026-08-10)
+# Graph Report - aimk_admin  (2026-12-04)
 
 ## Corpus Check
-- 159 files · ~55,591 words
+- 214 files · ~79,585 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 707 nodes · 1238 edges · 76 communities (39 shown, 37 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 955 nodes · 1839 edges · 86 communities (44 shown, 42 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `14828448`
+- Built from commit: `9368b3b9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -72,6 +72,7 @@
 - [[_COMMUNITY_paymentApiService.ts|paymentApiService.ts]]
 - [[_COMMUNITY_Workspace Rules AIMK Admin Panel (Next.js)|Workspace Rules: AIMK Admin Panel (Next.js)]]
 - [[_COMMUNITY_Documentation Maintenance Policy AIMK Admin Panel|Documentation Maintenance Policy: AIMK Admin Panel]]
+- [[_COMMUNITY_DietarySection.tsx|DietarySection.tsx]]
 - [[_COMMUNITY_inventoryApiService.ts|inventoryApiService.ts]]
 - [[_COMMUNITY_analytics.interface.ts|analytics.interface.ts]]
 - [[_COMMUNITY_README|README.md]]
@@ -118,64 +119,114 @@
   useUpdateUserRoleMutation,
   useGetSidebarModulesQuery,
 }]]
+- [[_COMMUNITY_deliveryFeeApiService.ts|deliveryFeeApiService.ts]]
+- [[_COMMUNITY_outletsApiService.ts|outletsApiService.ts]]
+- [[_COMMUNITY_customerApiService.ts|customerApiService.ts]]
+- [[_COMMUNITY_userApiService.ts|userApiService.ts]]
+- [[_COMMUNITY_{   useGetDeliveryFeeRulesQuery,   useCreateDeliveryFeeRuleMutation,   useUpdateDeliveryFeeRuleMutation,   useDeleteDeliveryFeeRuleMutation, }|{
+  useGetDeliveryFeeRulesQuery,
+  useCreateDeliveryFeeRuleMutation,
+  useUpdateDeliveryFeeRuleMutation,
+  useDeleteDeliveryFeeRuleMutation,
+}]]
+- [[_COMMUNITY_{   useGetModifiersQuery,   useLazyGetModifiersQuery,   useGetModifierQuery,   useLazyGetModifierQuery,   useCreateModifierMutation,   useUpdateModifierMutation,   useDeleteModifierMutation, }|{
+  useGetModifiersQuery,
+  useLazyGetModifiersQuery,
+  useGetModifierQuery,
+  useLazyGetModifierQuery,
+  useCreateModifierMutation,
+  useUpdateModifierMutation,
+  useDeleteModifierMutation,
+}]]
+- [[_COMMUNITY_{   useGetPaymentsQuery,   useGetPaymentQuery,   useRefundPaymentMutation,   useMarkCodCollectedMutation, }|{
+  useGetPaymentsQuery,
+  useGetPaymentQuery,
+  useRefundPaymentMutation,
+  useMarkCodCollectedMutation,
+}]]
+- [[_COMMUNITY_{   useGetAdminUsersQuery,   useGetRolesQuery,   useCreateRoleMutation,   useDeleteRoleMutation,   useGetRolePermissionsQuery,   useUpdateRolePermissionsMutation,   useCreateAdminUserMutation,   useUpdateAdminUserMutation,   useUpdateUserRoleMutation, }|{
+  useGetAdminUsersQuery,
+  useGetRolesQuery,
+  useCreateRoleMutation,
+  useDeleteRoleMutation,
+  useGetRolePermissionsQuery,
+  useUpdateRolePermissionsMutation,
+  useCreateAdminUserMutation,
+  useUpdateAdminUserMutation,
+  useUpdateUserRoleMutation,
+}]]
+- [[_COMMUNITY_{   useGetVariantMastersQuery,   useLazyGetVariantMastersQuery,   useGetVariantMasterQuery,   useLazyGetVariantMasterQuery,   useCreateVariantMasterMutation,   useUpdateVariantMasterMutation,   useDeleteVariantMasterMutation,   useGetVariantMasterProductsQuery,   useLazyGetVariantMasterProductsQuery,   useAssignProductsToVariantMasterMutation,   useUpdateVariantMasterProductMutation,   useDetachProductFromVariantMasterMutation, }|{
+  useGetVariantMastersQuery,
+  useLazyGetVariantMastersQuery,
+  useGetVariantMasterQuery,
+  useLazyGetVariantMasterQuery,
+  useCreateVariantMasterMutation,
+  useUpdateVariantMasterMutation,
+  useDeleteVariantMasterMutation,
+  useGetVariantMasterProductsQuery,
+  useLazyGetVariantMasterProductsQuery,
+  useAssignProductsToVariantMasterMutation,
+  useUpdateVariantMasterProductMutation,
+  useDetachProductFromVariantMasterMutation,
+}]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `useFormDrawer()` - 45 edges
-2. `useToast()` - 31 edges
-3. `useConfirmDialog()` - 21 edges
-4. `AIMK Admin Panel — Development Log` - 21 edges
-5. `createBaseQuery()` - 17 edges
-6. `compilerOptions` - 16 edges
-7. `Brand` - 12 edges
-8. `Category` - 12 edges
-9. `MaterialTextField()` - 9 edges
-10. `saveEncryptedToken()` - 9 edges
+1. `useFormDrawer()` - 55 edges
+2. `useToast()` - 43 edges
+3. `AIMK Admin Panel — Development Log` - 39 edges
+4. `useConfirmDialog()` - 31 edges
+5. `createBaseQuery()` - 20 edges
+6. `RealtimeProvider()` - 16 edges
+7. `compilerOptions` - 16 edges
+8. `MaterialTextField()` - 14 edges
+9. `SectionHeader()` - 14 edges
+10. `getDecryptedToken()` - 12 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `CustomerDetailModal()` --calls--> `useToast()`  [EXTRACTED]
   components/ui/Customer/CustomerDetailModal.tsx → hooks/useToast.ts
 - `UserForm()` --references--> `yup`  [EXTRACTED]
   components/ui/User/UserForm.tsx → package.json
-- `AuthState` --references--> `User`  [EXTRACTED]
-  features/auth/authSlice.ts → interfaces/user.interface.ts
+- `AttachProductsModal()` --calls--> `useToast()`  [EXTRACTED]
+  components/ui/VariantMaster/AttachProductsModal.tsx → hooks/useToast.ts
 - `Login()` --calls--> `useToast()`  [EXTRACTED]
   app/(auth)/login/page.tsx → hooks/useToast.ts
-- `BrandsPage()` --calls--> `useFormDrawer()`  [EXTRACTED]
-  app/admin/brands/page.tsx → lib/FormDrawerProvider.tsx
+- `PaymentsPage()` --calls--> `getPaymentStatusConfig()`  [EXTRACTED]
+  app/admin/payments/page.tsx → utils/paymentStatus.ts
 
 ## Import Cycles
 - 3-file cycle: `features/cart/cartSlice.ts -> lib/store.ts -> redux/reducer.ts -> features/cart/cartSlice.ts`
 - 3-file cycle: `features/api/baseQuery.ts -> features/auth/authSlice.ts -> features/auth/authApiService.ts -> features/api/baseQuery.ts`
 
-## Communities (76 total, 37 thin omitted)
+## Communities (86 total, 42 thin omitted)
 
 ### Community 0 - "Admin Pages & Routing"
-Cohesion: 0.06
+Cohesion: 0.05
 Nodes (31): MaterialDateField(), MaterialDateFieldProps, MaterialFreeInputMultiSelectProps, MaterialMultiSelectField(), MaterialMultiSelectFieldProps, MaterialPasswordField(), MaterialPasswordFieldProps, MaterialSelectField() (+23 more)
 
 ### Community 1 - "API Endpoints Definitions"
-Cohesion: 0.10
-Nodes (35): EndpointDefinitions, categoryEndpoints(), EndpointDefinitions, EndpointDefinitions, EndpointDefinitions, Brand, CreateBrandPayload, GetAllBrandsPaginatedResponse (+27 more)
+Cohesion: 0.07
+Nodes (52): EndpointDefinitions, EndpointDefinitions, EndpointDefinitions, EndpointDefinitions, EndpointDefinitions, EndpointDefinitions, Brand, CreateBrandPayload (+44 more)
 
 ### Community 2 - "Cake Customizations & Offers"
-Cohesion: 0.07
-Nodes (26): BrandsPage(), CategoriesPage(), DiscountsPage(), OffersPage(), CategoriesPage(), OutletsPage(), STATUS_CHIPS, ReviewsPage() (+18 more)
+Cohesion: 0.33
+Nodes (5): baseQuery, discountApiService, discountEndpoints(), discountSlice, initialState
 
 ### Community 3 - "Admin Layout & Typography"
 Cohesion: 0.07
-Nodes (23): cormorant, dmMono, lato, metadata, playfair, FormDrawerProvider(), ModalContext, ModalContextValue (+15 more)
+Nodes (25): cormorant, dmMono, lato, metadata, playfair, ConfirmDialogProvider(), FormDrawerProvider(), ModalContext (+17 more)
 
 ### Community 4 - "Discount Redux & API Service"
-Cohesion: 0.09
-Nodes (30): InventoryPage(), ProductsPage(), UsersPage(), ProtectedComponent(), ProtectedComponentProps, UnauthorizedAccess(), BrandForm(), CategoryActions() (+22 more)
+Cohesion: 0.05
+Nodes (64): BrandsPage(), CategoriesPage(), DeliveryFeeRulesPage(), WINDOW_LABELS, DiscountsPage(), InventoryPage(), LegalEntitiesPage(), ModifiersPage() (+56 more)
 
 ### Community 5 - "Authentication & Login Flow"
-Cohesion: 0.06
-Nodes (36): Login(), LoginValues, AdminLayout(), ICON_MAP, baseQuery, baseQueryWithReauth(), performRefresh(), authApiService (+28 more)
+Cohesion: 0.12
+Nodes (27): Login(), LoginValues, baseQuery, baseQueryWithReauth(), performRefresh(), authApiService, authSlice, AuthState (+19 more)
 
 ### Community 6 - "Media Picker & Grid Components"
 Cohesion: 0.04
-Nodes (44): dependencies, @aimk/image-spec, @aimk/permissions, dayjs, @emotion/cache, @emotion/react, @emotion/server, @emotion/styled (+36 more)
+Nodes (46): dependencies, @aimk/image-spec, @aimk/permissions, dayjs, @emotion/cache, @emotion/react, @emotion/server, @emotion/styled (+38 more)
 
 ### Community 7 - "TypeScript Build Configuration"
 Cohesion: 0.10
@@ -183,27 +234,27 @@ Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 
 ### Community 8 - "Package Dependencies & Tailwind CSS"
 Cohesion: 0.05
-Nodes (41): default, description, devDependencies, @nestjs/common, @nestjs/core, react, reflect-metadata, ts-node (+33 more)
+Nodes (44): default, description, devDependencies, @nestjs/common, @nestjs/core, react, reflect-metadata, ts-node (+36 more)
 
 ### Community 9 - "Legal Entities API Service"
-Cohesion: 0.08
-Nodes (26): LegalEntitiesPage(), STATUS_CHIPS, baseQuery, legalEntityApiService, EndpointDefinitions, legalEntitiesEndpoints(), initialState, legalEntitySlice (+18 more)
+Cohesion: 0.25
+Nodes (6): baseQuery, legalEntityApiService, legalEntitiesEndpoints(), initialState, legalEntitySlice, reducer
 
 ### Community 10 - "Users Management & RBAC Permissions"
-Cohesion: 0.23
-Nodes (7): customerApiService, customerEndpoints(), baseQuery, mediaApiService, EndpointDefinitions, mediaEndpoints(), userApiService
+Cohesion: 0.40
+Nodes (4): baseQuery, mediaApiService, EndpointDefinitions, mediaEndpoints()
 
 ### Community 11 - "Product Forms & Allergen Inputs"
-Cohesion: 0.09
-Nodes (21): [2026-07-31] Milestone 4: Customize Cake (Step 4 - Admin Panel Page), [2026-07-31] Milestone 5: Offers System & Hero Carousel (FormDrawer & MediaPicker Update), [2026-07-31] Milestone 6: Payment Service + COD (Step 4 - Admin Payments & Refunds), [2026-07-31] Milestone 7: Outlet Auto-Assignment & Order Detail View (Steps 3 & 4), [2026-07-31] Milestone 8: Product Reviews & Ratings System, [2026-07-31] Milestone 9: Role-Based Access Control (RBAC), Edit User & Permissions Matrix, [2026-07-31] Project Rules & Milestone Initialization, [2026-08-01] Milestone 10: Inventory & Batch Management System (+13 more)
+Cohesion: 0.05
+Nodes (39): [2026-07-31] Milestone 4: Customize Cake (Step 4 - Admin Panel Page), [2026-07-31] Milestone 5: Offers System & Hero Carousel (FormDrawer & MediaPicker Update), [2026-07-31] Milestone 6: Payment Service + COD (Step 4 - Admin Payments & Refunds), [2026-07-31] Milestone 7: Outlet Auto-Assignment & Order Detail View (Steps 3 & 4), [2026-07-31] Milestone 8: Product Reviews & Ratings System, [2026-07-31] Milestone 9: Role-Based Access Control (RBAC), Edit User & Permissions Matrix, [2026-07-31] Project Rules & Milestone Initialization, [2026-08-01] Milestone 10: Inventory & Batch Management System (+31 more)
 
 ### Community 12 - "Auth State & Localization"
-Cohesion: 0.44
-Nodes (8): ACTIONS, RolePermissionsModal(), SUBJECTS, SYSTEM_MODULES, Localization, Permission, Role, User
+Cohesion: 0.06
+Nodes (42): AdminLayout(), ICON_MAP, CartItem, cartSlice, CartState, initialState, applyCreated(), applyOrderCreated() (+34 more)
 
 ### Community 13 - "Media Viewer & Detail Dialogs"
-Cohesion: 0.26
-Nodes (9): formatBytes(), MediaCard(), MediaDetailDialog(), MediaItem, MediaListRow(), timeAgo(), TYPE_COLORS, TYPE_ICONS (+1 more)
+Cohesion: 0.17
+Nodes (11): formatBytes(), MediaCard(), MediaDetailDialog(), MediaItem, MediaListRow(), timeAgo(), TYPE_COLORS, TYPE_ICONS (+3 more)
 
 ### Community 14 - "Outlet Opening Hours Input"
 Cohesion: 0.22
@@ -230,20 +281,20 @@ Cohesion: 0.33
 Nodes (3): analyticsApiService, { useGetDashboardMetricsQuery }, analyticsEndpoints()
 
 ### Community 26 - "Section Header UI Component"
-Cohesion: 0.22
+Cohesion: 0.25
 Nodes (5): STATUS_COLORS, baseQuery, cakeApiService, cakeEndpoints(), EndpointDefinitions
 
 ### Community 31 - "Discount Validator Logic"
-Cohesion: 0.20
-Nodes (9): compilerOptions, declaration, esModuleInterop, jsx, module, outDir, strict, target (+1 more)
+Cohesion: 0.18
+Nodes (10): compilerOptions, declaration, esModuleInterop, jsx, module, outDir, skipLibCheck, strict (+2 more)
 
 ### Community 35 - "Auth RTK Query Hooks"
-Cohesion: 0.40
-Nodes (4): baseQuery, orderApiService, EndpointDefinitions, orderEndpoints()
+Cohesion: 0.26
+Nodes (7): TableComponent(), baseQuery, EndpointDefinitions, orderEndpoints(), decryptToken(), getDecryptedToken(), exportCsv()
 
-### Community 49 - "Admin Users & Roles RTK Hooks"
-Cohesion: 0.36
-Nodes (5): reviewApiService, reviewEndpoints(), decryptToken(), getDecryptedToken(), createBaseQuery()
+### Community 46 - "Payments & Refunds RTK Hooks"
+Cohesion: 0.09
+Nodes (32): Injectable, canAccess(), DEFAULT_WILDCARD_POLICY, STRICT_WILDCARD_POLICY, WildcardPolicy, assertRegistryIntegrity(), getModuleByPath(), getVisibleSidebarModules() (+24 more)
 
 ### Community 51 - "CustomerDetailModal.tsx"
 Cohesion: 0.36
@@ -254,24 +305,24 @@ Cohesion: 0.11
 Nodes (18): default, description, devDependencies, @types/node, typescript, exports, import, main (+10 more)
 
 ### Community 53 - "brandApiService.ts"
-Cohesion: 0.33
-Nodes (5): baseQuery, brandApiService, brandEndpoints(), brandSlice, initialState
+Cohesion: 0.13
+Nodes (23): OrderDetailPage(), OrdersPage(), PaymentsPage(), OrderStatusSelect(), OrderStatusSelectProps, RealtimeStatus(), REALTIME_ROOMS, useRealtime() (+15 more)
 
 ### Community 54 - "discountApiService.ts"
 Cohesion: 0.32
 Nodes (5): offerApiService, EndpointDefinitions, offerEndpoints(), initialState, offerSlice
 
 ### Community 55 - "outletsApiService.ts"
-Cohesion: 0.33
-Nodes (5): baseQuery, productApiService, productsEndpoints(), initialState, productSlice
+Cohesion: 0.14
+Nodes (19): AttachProductsModal(), AttachProductsModalProps, PricingStrategy, VariantMasterProductsDrawerProps, baseQuery, variantMasterApiService, EndpointDefinitions, variantMasterEndpoints() (+11 more)
 
 ### Community 56 - "Architecture Reference: AIMK Admin Panel"
-Cohesion: 0.40
-Nodes (4): 1. Directory Structure, 2. Core Concepts & Styling, 3. Data Flow & Integration, Architecture Reference: AIMK Admin Panel
+Cohesion: 0.20
+Nodes (9): 1. Directory Structure, 2. Core Concepts & Styling, 2a. Realtime Updates (Socket.IO → RTK Query cache), 2b. Status Vocabularies (single source per app), 2c. Order Detail — Payment Panel, 3. Data Flow & Integration, Architecture Reference: AIMK Admin Panel, Product Merchandising Badges (+1 more)
 
 ### Community 57 - "paymentApiService.ts"
-Cohesion: 0.50
-Nodes (3): paymentApiService, EndpointDefinitions, paymentEndpoints()
+Cohesion: 0.19
+Nodes (9): inventoryApiService, inventoryEndpoints(), baseQuery, modifierApiService, modifierEndpoints(), orderApiService, paymentApiService, EndpointDefinitions (+1 more)
 
 ### Community 58 - "Workspace Rules: AIMK Admin Panel (Next.js)"
 Cohesion: 0.50
@@ -281,6 +332,14 @@ Nodes (3): Critical Rules & Guidelines, Workspace Directories & References, Work
 Cohesion: 0.50
 Nodes (3): 1. Trigger Events for Documentation Updates, 2. Synchronization Checklist, Documentation Maintenance Policy: AIMK Admin Panel
 
+### Community 60 - "DietarySection.tsx"
+Cohesion: 0.16
+Nodes (12): COMMON_ALLERGENS, DietaryTagsInput(), content, tagsAfterEgg, tagsAfterEggFree, tagsAfterNonVeg, tagsAfterVeg, tagsAfterVegan (+4 more)
+
+### Community 61 - "inventoryApiService.ts"
+Cohesion: 0.19
+Nodes (12): EndpointDefinitions, initialState, modifierSlice, ModifierState, CreateModifierGroupPayload, CreateModifierOptionPayload, DietaryStatus, GetModifierGroupResponse (+4 more)
+
 ### Community 62 - "analytics.interface.ts"
 Cohesion: 0.50
 Nodes (3): DashboardMetricsResponse, DashboardOverview, TopProductItem
@@ -289,25 +348,48 @@ Nodes (3): DashboardMetricsResponse, DashboardOverview, TopProductItem
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
+### Community 76 - "{
+  useGetAdminUsersQuery,
+  useGetRolesQuery,
+  useCreateRoleMutation,
+  useDeleteRoleMutation,
+  useGetRolePermissionsQuery,
+  useUpdateRolePermissionsMutation,
+  useCreateAdminUserMutation,
+  useUpdateAdminUserMutation,
+  useUpdateUserRoleMutation,
+  useGetSidebarModulesQuery,
+}"
+Cohesion: 0.29
+Nodes (6): baseQuery, categoryApiService, categoryEndpoints(), categorySlice, initialState, createBaseQuery()
+
+### Community 77 - "deliveryFeeApiService.ts"
+Cohesion: 0.32
+Nodes (5): deliveryFeeApiService, deliveryFeeEndpoints(), EndpointDefinitions, deliveryFeeSlice, initialState
+
+### Community 78 - "outletsApiService.ts"
+Cohesion: 0.33
+Nodes (5): baseQuery, outletApiService, outletEndpoints(), initialState, outletSlice
+
 ## Knowledge Gaps
-- **299 isolated node(s):** `LoginValues`, `STATUS_COLORS`, `MediaItem`, `TYPE_ICONS`, `TYPE_COLORS` (+294 more)
+- **379 isolated node(s):** `LoginValues`, `STATUS_COLORS`, `WINDOW_LABELS`, `MediaItem`, `TYPE_ICONS` (+374 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `UserForm()` connect `Discount Redux & API Service` to `Media Picker & Grid Components`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
 - **Why does `yup` connect `Media Picker & Grid Components` to `Discount Redux & API Service`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
-- **What connects `LoginValues`, `STATUS_COLORS`, `MediaItem` to the rest of the system?**
-  _303 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+- **What connects `LoginValues`, `STATUS_COLORS`, `WINDOW_LABELS` to the rest of the system?**
+  _383 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Admin Pages & Routing` be split into smaller, more focused modules?**
-  _Cohesion score 0.05660377358490566 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.051759834368530024 - nodes in this community are weakly interconnected._
 - **Should `API Endpoints Definitions` be split into smaller, more focused modules?**
-  _Cohesion score 0.09951690821256039 - nodes in this community are weakly interconnected._
-- **Should `Cake Customizations & Offers` be split into smaller, more focused modules?**
-  _Cohesion score 0.06938020351526364 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06693803708729082 - nodes in this community are weakly interconnected._
 - **Should `Admin Layout & Typography` be split into smaller, more focused modules?**
-  _Cohesion score 0.07459677419354839 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07196969696969698 - nodes in this community are weakly interconnected._
+- **Should `Discount Redux & API Service` be split into smaller, more focused modules?**
+  _Cohesion score 0.05413507317933345 - nodes in this community are weakly interconnected._

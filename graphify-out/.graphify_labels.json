@@ -59,6 +59,7 @@
   "57": "paymentApiService.ts",
   "58": "Workspace Rules: AIMK Admin Panel (Next.js)",
   "59": "Documentation Maintenance Policy: AIMK Admin Panel",
+  "60": "DietarySection.tsx",
   "61": "inventoryApiService.ts",
   "62": "analytics.interface.ts",
   "63": "README.md",
@@ -74,5 +75,14 @@
   "73": "{\n  useLoginMutation,\n  useFetchUserQuery,\n  useLazyFetchUserQuery,\n  useVerifyTokenMutation,\n  useRefreshTokenMutation,\n  useLogoutBackendMutation,\n  useLogoutAllMutation,\n  useGetSessionsQuery,\n  useLazyGetSessionsQuery,\n  useRevokeSessionMutation,\n}",
   "74": "{\n  useGetCustomersQuery,\n  useGetCustomerByIdQuery,\n  useUpdateCustomerLoyaltyMutation,\n}",
   "75": "{\n  useGetBatchesQuery,\n  useCreateBatchMutation,\n  useUpdateBatchMutation,\n  useDeleteBatchMutation,\n}",
-  "76": "{\n  useGetAdminUsersQuery,\n  useGetRolesQuery,\n  useCreateRoleMutation,\n  useDeleteRoleMutation,\n  useGetRolePermissionsQuery,\n  useUpdateRolePermissionsMutation,\n  useCreateAdminUserMutation,\n  useUpdateAdminUserMutation,\n  useUpdateUserRoleMutation,\n  useGetSidebarModulesQuery,\n}"
+  "76": "{\n  useGetAdminUsersQuery,\n  useGetRolesQuery,\n  useCreateRoleMutation,\n  useDeleteRoleMutation,\n  useGetRolePermissionsQuery,\n  useUpdateRolePermissionsMutation,\n  useCreateAdminUserMutation,\n  useUpdateAdminUserMutation,\n  useUpdateUserRoleMutation,\n  useGetSidebarModulesQuery,\n}",
+  "77": "deliveryFeeApiService.ts",
+  "78": "outletsApiService.ts",
+  "79": "customerApiService.ts",
+  "80": "userApiService.ts",
+  "81": "{\n  useGetDeliveryFeeRulesQuery,\n  useCreateDeliveryFeeRuleMutation,\n  useUpdateDeliveryFeeRuleMutation,\n  useDeleteDeliveryFeeRuleMutation,\n}",
+  "82": "{\n  useGetModifiersQuery,\n  useLazyGetModifiersQuery,\n  useGetModifierQuery,\n  useLazyGetModifierQuery,\n  useCreateModifierMutation,\n  useUpdateModifierMutation,\n  useDeleteModifierMutation,\n}",
+  "83": "{\n  useGetPaymentsQuery,\n  useGetPaymentQuery,\n  useRefundPaymentMutation,\n  useMarkCodCollectedMutation,\n}",
+  "84": "{\n  useGetAdminUsersQuery,\n  useGetRolesQuery,\n  useCreateRoleMutation,\n  useDeleteRoleMutation,\n  useGetRolePermissionsQuery,\n  useUpdateRolePermissionsMutation,\n  useCreateAdminUserMutation,\n  useUpdateAdminUserMutation,\n  useUpdateUserRoleMutation,\n}",
+  "85": "{\n  useGetVariantMastersQuery,\n  useLazyGetVariantMastersQuery,\n  useGetVariantMasterQuery,\n  useLazyGetVariantMasterQuery,\n  useCreateVariantMasterMutation,\n  useUpdateVariantMasterMutation,\n  useDeleteVariantMasterMutation,\n  useGetVariantMasterProductsQuery,\n  useLazyGetVariantMasterProductsQuery,\n  useAssignProductsToVariantMasterMutation,\n  useUpdateVariantMasterProductMutation,\n  useDetachProductFromVariantMasterMutation,\n}"
 }

@@ -71,6 +71,20 @@ export default function SeoSection() {
               </Tooltip>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+              <Tooltip title="Show in the homepage Trending collection">
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      name="trending"
+                      checked={Boolean(values.trending)}
+                      onChange={handleChange}
+                    />
+                  }
+                  label="Trending"
+                />
+              </Tooltip>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
               <Tooltip title="Highlight with Best Seller ribbon">
                 <FormControlLabel
                   control={

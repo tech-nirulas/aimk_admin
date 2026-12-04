@@ -239,6 +239,7 @@ export default function ProductForm({ onClose }: { onClose?: () => void }) {
 
     // ── Promotions ─────────────────────────────────────────────────────────
     featured: activeProduct?.featured || false,
+    trending: activeProduct?.trending || false,
     bestSeller: activeProduct?.bestSeller || false,
     newArrival: activeProduct?.newArrival || false,
     recommended: activeProduct?.recommended || false,

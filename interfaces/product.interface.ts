@@ -34,6 +34,7 @@ export interface Product {
   rating: string;
   totalReviews: number;
   featured: boolean;
+  trending: boolean;
   bestSeller: boolean;
   newArrival: boolean;
   recommended: boolean;
@@ -139,6 +140,7 @@ export type CreateProductPayload = {
   rating?: string;
   totalReviews?: number;
   featured: boolean;
+  trending: boolean;
   bestSeller: boolean;
   newArrival: boolean;
   recommended: boolean;
