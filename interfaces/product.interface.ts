@@ -4,6 +4,8 @@ import { RootPaginate } from "./pagination.interface";
 import { Root } from "./root.interface";
 
 export interface Product {
+  preorderOnly?: boolean;
+  preorderPaused?: boolean;
   id: string;
   sku: string;
   name: string;
@@ -65,6 +67,9 @@ export interface Product {
 }
 
 export interface ProductVariant {
+  preorderOnly?: boolean | null;
+  preorderPaused?: boolean;
+  preorderLeadDays?: number | null;
   id: string;
   productId: string;
   sku: string;

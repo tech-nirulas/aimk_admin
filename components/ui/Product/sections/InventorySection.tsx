@@ -8,12 +8,14 @@ import {
   Divider,
   FormControlLabel,
   Grid,
+  MenuItem,
+  TextField,
   Typography,
 } from "@mui/material";
 import { useFormikContext } from "formik";
 
 export default function InventorySection() {
-  const { values, handleChange } = useFormikContext<any>();
+  const { values, handleChange, setFieldValue } = useFormikContext<any>();
 
   return (
     <Card
@@ -33,7 +35,7 @@ export default function InventorySection() {
             label="Stock Quantity"
             type="number"
             fullWidth
-            inputProps={{ min: 0 }}
+            slotProps={{ htmlInput: { min: 0 } }}
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 6 }}>
@@ -43,7 +45,7 @@ export default function InventorySection() {
             type="number"
             fullWidth
             helperText="Alert fires when stock drops below this"
-            inputProps={{ min: 0 }}
+            slotProps={{ htmlInput: { min: 0 } }}
           />
         </Grid>
 
@@ -66,8 +68,19 @@ export default function InventorySection() {
 
         <Grid size={{ xs: 12 }}>
           <Typography variant="subtitle2" fontWeight={600} gutterBottom>
-            Pre-order Fulfillment
+            Order availability
           </Typography>
+          <TextField select size="small" fullWidth label="Purchase mode"
+            value={values.preorderOnly ? "preorder" : "standard"}
+            onChange={(event) => setFieldValue("preorderOnly", event.target.value === "preorder")}
+            helperText="For Angels products. Variants inherit this setting by default.">
+            <MenuItem value="standard">Standard</MenuItem>
+            <MenuItem value="preorder">Preorder only</MenuItem>
+          </TextField>
+          <FormControlLabel
+            control={<Checkbox name="preorderPaused" checked={Boolean(values.preorderPaused)} onChange={handleChange} />}
+            label="Pause Later orders for this product and all variants"
+          />
           <FormControlLabel
             control={
               <Checkbox
@@ -76,19 +89,21 @@ export default function InventorySection() {
                 onChange={handleChange}
               />
             }
-            label="Enable Made-to-Order / Pre-order"
+            label="Set a product preparation lead time"
           />
         </Grid>
 
-        {values.preorderEnabled && (
+        {(values.preorderEnabled || values.preorderOnly) && (
           <Grid size={{ xs: 12 }}>
             <MaterialTextField
               name="preorderLeadDays"
               label="Pre-order Lead Time (Days)"
               type="number"
               fullWidth
-              helperText="Preparation days needed before fulfilling order"
-              inputProps={{ min: 1 }}
+              helperText={Number(values.preorderLeadDays) > 7
+                ? "No dates fit within the seven-day booking window"
+                : "Calendar days needed before scheduled delivery"}
+              slotProps={{ htmlInput: { min: 1, step: 1 } }}
             />
           </Grid>
         )}

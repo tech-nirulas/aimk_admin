@@ -7,6 +7,10 @@ import {
 } from "@/features/order/orderApiService";
 import { useGetAllOutletsQuery } from "@/features/outlets/outletsApiService";
 import { useMarkCodCollectedMutation } from "@/features/payments/paymentApiService";
+import ScheduledOrderPanel from "@/components/ui/Orders/ScheduledOrderPanel";
+import { isScheduledOrderOpen } from "@/components/ui/Orders/scheduledOrders";
+import { usePermission } from "@/hooks/usePermission";
+import { PERMISSIONS } from "@aimk/permissions";
 import OrderStatusSelect from "@/components/common/OrderStatusSelect";
 import { getOrderStatusConfig } from "@/utils/orderStatus";
 import { getPaymentStatusConfig, isCollectable } from "@/utils/paymentStatus";
@@ -48,6 +52,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function OrderDetailPage() {
+  const { can } = usePermission();
   const params = useParams();
   const router = useRouter();
   const orderId = params?.id as string;
@@ -85,7 +90,7 @@ export default function OrderDetailPage() {
     );
   }
 
-  const outlets = outletsData?.data || outletsData || [];
+  const outlets = outletsData?.data ?? [];
   const currentOutletId = order.outletId || selectedOutletId;
 
   const handleStatusChange = async (newStatus: string) => {
@@ -168,13 +173,17 @@ export default function OrderDetailPage() {
           <OrderStatusSelect
             value={statusStr}
             onChange={handleStatusChange}
-            disabled={isUpdatingStatus}
+            disabled={isUpdatingStatus || Boolean(order.scheduledDeliveryDate && !isScheduledOrderOpen(statusStr))}
+            excludeCancelled={Boolean(order.scheduledDeliveryDate)}
             label="Update Status"
             minWidth={170}
           />
         </Box>
       </Box>
 
+      {order.scheduledDeliveryDate && (
+        <ScheduledOrderPanel order={order} canManage={can(PERMISSIONS.ORDER.UPDATE_STATUS)} />
+      )}
       <Grid container spacing={3}>
         {/* Left Column — Line Items & Financial Breakdown */}
         <Grid size={{ xs: 12, md: 8 }}>
@@ -295,6 +304,9 @@ export default function OrderDetailPage() {
               <strong>{order.outlet?.name ? `${order.outlet.name} (${order.outlet.code})` : "Unassigned / Auto-match"}</strong>
             </Typography>
 
+            {order.deliveryZone && (
+              <Typography variant="body2" sx={{ mb: 2 }}>Delivery zone · {order.deliveryZone.name}</Typography>
+            )}
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
               <FormControl size="small" fullWidth>
                 <InputLabel>Select Bakery Outlet</InputLabel>

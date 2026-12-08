@@ -171,6 +171,9 @@ export default function ProductForm({ onClose }: { onClose?: () => void }) {
           weightUnit: v.weightUnit || "g",
           isDefault: Boolean(v.isDefault),
           inStock: v.inStock !== false,
+          preorderOnly: v.preorderOnly ?? null,
+          preorderPaused: Boolean(v.preorderPaused),
+          preorderLeadDays: v.preorderLeadDays ?? "",
           stockQuantity: v.stockQuantity ?? 100,
           displayOrder: v.displayOrder ?? idx,
         }))
@@ -180,6 +183,8 @@ export default function ProductForm({ onClose }: { onClose?: () => void }) {
     inStock: activeProduct?.inStock ?? true,
     stockQuantity: activeProduct?.stockQuantity || 0,
     lowStockThreshold: activeProduct?.lowStockThreshold || 5,
+    preorderOnly: Boolean(activeProduct?.preorderOnly),
+    preorderPaused: Boolean(activeProduct?.preorderPaused),
     preorderEnabled: activeProduct?.preorderEnabled || false,
     preorderLeadDays: activeProduct?.preorderLeadDays || 2,
 
@@ -281,6 +286,9 @@ export default function ProductForm({ onClose }: { onClose?: () => void }) {
           isDefault: Boolean(v.isDefault),
           inStock: v.inStock !== false,
           stockQuantity: Number(v.stockQuantity || 0),
+          preorderOnly: v.preorderOnly ?? null,
+          preorderPaused: Boolean(v.preorderPaused),
+          preorderLeadDays: v.preorderLeadDays == null || v.preorderLeadDays === "" ? null : Number(v.preorderLeadDays),
           displayOrder: idx,
         }));
 

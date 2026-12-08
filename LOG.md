@@ -315,3 +315,11 @@ The admin Orders and Payments grids now update themselves when the backend emits
 
 ## [2026-11-14] Fix Bulk Delete Media Payload Structure
 - Updated `bulkDeleteMedia` mutation in `features/media/mediaEndpoints.ts` to send `{ ids }` object payload matching API expectations.
+
+## 2026-12-08
+
+Orders includes a delivery-date queue, scheduling settings, and actions for outlet handoff, date changes, cancellation and refunds. The central admin marks an outlet informed after contacting it and can review the handoff history. Products includes preorder-only mode, variant overrides, preparation lead time and controls to pause new Later bookings.
+
+Added a Delivery Pincode Master in Admin Orders for confirmed outlet coverage and an explicit approval action to apply it to Now orders.
+
+The Delivery Zones sidebar master manages zones, active Angels outlets, pincode lists, and primary and backup priority. The Team Users & Roles editor controls access through the existing delivery-zone permissions. Publish reviewed coverage in the master to apply it to the website header, Now and Later. The previous Orders-based coverage page redirects to Delivery Zones.

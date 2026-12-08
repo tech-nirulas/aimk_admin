@@ -111,3 +111,9 @@ graph TD
 - **Authentication**: JWT tokens are acquired via the `/auth/login` endpoint and saved securely (using encrypted storage or cookies). The token is verified on initial load via `verifyToken` mutation or `fetchUser` query.
 - **API Base**: Target backend runs on `http://localhost:9090` (controlled by `NEXT_PUBLIC_BASE_API_URL` or `NEXT_PUBLIC_BASE_URL`).
 - **Media Uploads**: Handled directly using form data. Points to the backend upload endpoint which puts files in S3/SeaweedFS.
+
+## Scheduled Angels orders
+
+Orders includes a delivery-date queue, scheduling settings, and actions for outlet handoff, date changes, cancellation and refunds. The central admin marks an outlet informed after contacting it and can review the handoff history. Products includes preorder-only mode, variant overrides, preparation lead time and controls to pause new Later bookings.
+
+The Delivery Zones sidebar master manages zones, active Angels outlets, pincode lists, and primary and backup priority. The Team Users & Roles editor controls access through the existing delivery-zone permissions. Publish reviewed coverage in the master to apply it to the website header, Now and Later. The previous Orders-based coverage page redirects to Delivery Zones.

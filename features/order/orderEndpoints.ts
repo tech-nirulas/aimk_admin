@@ -2,7 +2,36 @@ import { EndpointBuilder } from "@reduxjs/toolkit/query";
 
 type EndpointDefinitions = EndpointBuilder<any, any, any>;
 
+export type ScheduledView = "scheduled" | "handoff" | "informed" | "exceptions";
+
+export interface SchedulingSettings {
+  enabled: boolean;
+  dailyCap: number;
+  blockedDates: string[];
+}
+
 export const orderEndpoints = (builder: EndpointDefinitions) => ({
+  getSchedulingSettings: builder.query<{ data: SchedulingSettings }, void>({
+    query: () => ({ url: "order/admin/scheduling-settings" }),
+    providesTags: ["Order"],
+  }),
+  saveSchedulingSettings: builder.mutation<unknown, SchedulingSettings>({
+    query: (body) => ({ url: "order/admin/scheduling-settings", method: "PATCH", body }),
+    invalidatesTags: ["Order"],
+  }),
+  changeScheduledOrder: builder.mutation<unknown, {
+    id: string;
+    action: "scheduled-date" | "outlet-informed" | "cancel-scheduled";
+    scheduledDeliveryDate?: string;
+    outletId?: string;
+  }>({
+    query: ({ id, action, ...body }) => ({
+      url: `order/admin/${id}/${action}`,
+      method: action === "scheduled-date" ? "PATCH" : "POST",
+      body,
+    }),
+    invalidatesTags: ["Order"],
+  }),
   createOrder: builder.mutation<
     any,
     {
@@ -83,6 +112,7 @@ export const orderEndpoints = (builder: EndpointDefinitions) => ({
       sortBy?: string;
       sortOrder?: "asc" | "desc";
       timeRange?: string;
+      scheduledView?: ScheduledView;
       startDate?: string;
       endDate?: string;
     }
@@ -97,6 +127,7 @@ export const orderEndpoints = (builder: EndpointDefinitions) => ({
         ...(params.status && { status: params.status }),
         ...(params.sortBy && { sortBy: params.sortBy }),
         ...(params.sortOrder && { sortOrder: params.sortOrder }),
+        ...(params.scheduledView && { scheduledView: params.scheduledView }),
         ...(params.timeRange && { timeRange: params.timeRange }),
         ...(params.startDate && { startDate: params.startDate }),
         ...(params.endDate && { endDate: params.endDate }),

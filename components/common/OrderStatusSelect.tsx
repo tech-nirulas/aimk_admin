@@ -11,6 +11,7 @@ interface OrderStatusSelectProps {
   value?: string | null;
   onChange: (status: string) => void;
   disabled?: boolean;
+  excludeCancelled?: boolean;
   size?: "small" | "medium";
   label?: string;
   fullWidth?: boolean;
@@ -26,6 +27,7 @@ export default function OrderStatusSelect({
   value,
   onChange,
   disabled,
+  excludeCancelled,
   size = "small",
   label,
   fullWidth,
@@ -50,7 +52,7 @@ export default function OrderStatusSelect({
           {getOrderStatusConfig(current).label}
         </MenuItem>
       )}
-      {ORDER_STATUSES.map((s) => (
+      {ORDER_STATUSES.filter((status) => !excludeCancelled || status.value !== "cancelled" || current === "cancelled").map((s) => (
         <MenuItem key={s.value} value={s.value}>
           {s.label}
         </MenuItem>

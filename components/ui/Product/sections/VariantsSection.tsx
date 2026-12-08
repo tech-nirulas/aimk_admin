@@ -204,6 +204,31 @@ export default function VariantsSection() {
                     />
                   </Grid>
 
+                  <Grid size={{ xs: 12, sm: 4 }}>
+                    <TextField select fullWidth size="small" label="Purchase mode"
+                      value={v.preorderOnly == null ? "inherit" : v.preorderOnly ? "preorder" : "standard"}
+                      onChange={(event) => setFieldValue(`variants.${index}.preorderOnly`,
+                        event.target.value === "inherit" ? null : event.target.value === "preorder")}
+                      helperText={(v.preorderOnly ?? values.preorderOnly) ? "Preorder only" : "Standard"}>
+                      <MenuItem value="inherit">Inherit product setting</MenuItem>
+                      <MenuItem value="standard">Standard</MenuItem>
+                      <MenuItem value="preorder">Preorder only</MenuItem>
+                    </TextField>
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 4 }}>
+                    <TextField fullWidth size="small" type="number" label="Preparation days"
+                      name={`variants.${index}.preorderLeadDays`} value={v.preorderLeadDays ?? ""}
+                      onChange={handleChange} slotProps={{ htmlInput: { min: 1, step: 1 } }}
+                      helperText={Number(v.preorderLeadDays) > 7 ? "No dates fit within seven days" : "Leave blank to inherit"} />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 4 }}>
+                    <FormControlLabel
+                      control={<Switch size="small" checked={Boolean(v.preorderPaused || values.preorderPaused)}
+                        disabled={Boolean(values.preorderPaused)}
+                        onChange={(event) => setFieldValue(`variants.${index}.preorderPaused`, event.target.checked)} />}
+                      label={values.preorderPaused ? "Paused by product" : "Pause Later for this variant"} />
+                  </Grid>
+
                   <Grid size={{ xs: 12, sm: 9 }}>
                     <FormControlLabel
                       control={

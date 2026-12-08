@@ -19,6 +19,11 @@ import { useCallback, useMemo, useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import PaymentsIcon from "@mui/icons-material/Payments";
 import { useRouter } from "next/navigation";
+import { usePermission } from "@/hooks/usePermission";
+import { PERMISSIONS } from "@aimk/permissions";
+import SchedulingSettingsDialog from "@/components/ui/Orders/SchedulingSettingsDialog";
+import { deliveryDateKey, formatDeliveryDate, isScheduledOrderOpen } from "@/components/ui/Orders/scheduledOrders";
+import type { ScheduledView } from "@/features/order/orderEndpoints";
 import TableComponent from "@/components/common/DataTable";
 import RealtimeStatus from "@/components/common/RealtimeStatus";
 import { REALTIME_ROOMS } from "@/features/realtime/realtimeEvents";
@@ -33,6 +38,9 @@ import { useMarkCodCollectedMutation } from "@/features/payments/paymentApiServi
 
 export default function OrdersPage() {
   const router = useRouter();
+  const { can } = usePermission();
+  const [scheduledView, setScheduledView] = useState<ScheduledView | "">("");
+  const [scheduleSettingsOpen, setScheduleSettingsOpen] = useState(false);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
@@ -95,9 +103,10 @@ export default function OrdersPage() {
     sortBy,
     sortOrder,
     timeRange,
+    scheduledView: scheduledView || undefined,
     startDate: timeRange === "custom" && startDate ? startDate : undefined,
     endDate: timeRange === "custom" && endDate ? endDate : undefined,
-  });
+  }, { pollingInterval: scheduledView ? 30_000 : 0 });
 
   const [updateStatus] = useUpdateOrderStatusMutation();
   const [markCodCollected] = useMarkCodCollectedMutation();
@@ -166,6 +175,23 @@ export default function OrdersPage() {
         ),
       },
       {
+        field: "deliveryDate",
+        headerName: "Scheduled delivery",
+        flex: 1.15,
+        renderCell: ({ row }: any) => row.scheduledDeliveryDate ? (
+          <Box>
+            <Typography variant="body2">{formatDeliveryDate(row.scheduledDeliveryDate)}</Typography>
+            <Typography variant="caption" color={isScheduledOrderOpen(row.status) &&
+              row.scheduledDeliveryDate.slice(0, 10) < deliveryDateKey() ? "error" : "text.secondary"}>
+              {row.scheduleRefundPending ? "Refund pending"
+                : row.status === "pending" ? "Awaiting payment"
+                : isScheduledOrderOpen(row.status) ? (row.outletInformedAt ? "Outlet informed" : "Needs handoff")
+                : getOrderStatusConfig(row.status).label}
+            </Typography>
+          </Box>
+        ) : "—",
+      },
+      {
         field: "customer",
         headerName: "Customer",
         flex: 1,
@@ -197,6 +223,8 @@ export default function OrdersPage() {
           <OrderStatusSelect
             value={row.status}
             onChange={(next) => handleStatusChange(row.id, next)}
+            disabled={Boolean(row.scheduledDeliveryDate && !isScheduledOrderOpen(row.status))}
+            excludeCancelled={Boolean(row.scheduledDeliveryDate)}
           />
         ),
       },
@@ -301,6 +329,25 @@ export default function OrdersPage() {
         </div>
       </div>
 
+      <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mb: 2 }}>
+        <Button variant={scheduledView ? "outlined" : "contained"}
+          onClick={() => { setScheduledView(""); setPage(1); }}>All orders</Button>
+        <Button variant={scheduledView ? "contained" : "outlined"}
+          onClick={() => { setScheduledView("scheduled"); setStatus(""); setPage(1); }}>Scheduled</Button>
+        {scheduledView && (
+          <TextField select size="small" label="Scheduled view" value={scheduledView}
+            onChange={(event) => { setScheduledView(event.target.value as ScheduledView); setPage(1); }}>
+            <MenuItem value="scheduled">All active bookings</MenuItem>
+            <MenuItem value="handoff">Needs handoff</MenuItem>
+            <MenuItem value="informed">Outlet informed</MenuItem>
+            <MenuItem value="exceptions">Payment exceptions</MenuItem>
+          </TextField>
+        )}
+        {can(PERMISSIONS.ORDER.UPDATE_STATUS) && (
+          <Button onClick={() => setScheduleSettingsOpen(true)}>Scheduling settings</Button>
+        )}
+      </Box>
+      <SchedulingSettingsDialog open={scheduleSettingsOpen} onClose={() => setScheduleSettingsOpen(false)} />
       {/* Filters Section */}
       <Paper className="mb-4 p-4">
         <div className="flex gap-4 items-end flex-wrap">
@@ -323,6 +370,7 @@ export default function OrdersPage() {
           <FormControl size="small" sx={{ minWidth: 170 }}>
             <InputLabel>Date Range</InputLabel>
             <Select
+              disabled={Boolean(scheduledView)}
               value={timeRange}
               label="Date Range"
               onChange={(e) => handleFilterChange("timeRange", e.target.value)}
@@ -336,7 +384,7 @@ export default function OrdersPage() {
             </Select>
           </FormControl>
 
-          {timeRange === "custom" && (
+          {!scheduledView && timeRange === "custom" && (
             <Box sx={{ display: "flex", gap: 1.5, alignItems: "center" }}>
               <TextField
                 label="From"
@@ -428,7 +476,7 @@ export default function OrdersPage() {
         totalItems={data?.meta?.totalItems || 0}
         isLoading={isLoading}
         onPageChange={handlePageChange}
-        exportEntity="orders"
+        exportEntity={scheduledView ? undefined : "orders"}
         exportQuery={{
           search: search || undefined,
           status: status || undefined,

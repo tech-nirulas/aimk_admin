@@ -19,7 +19,10 @@ import { modifierApiService } from "@/features/modifiers/modifierApiService";
 import { deliveryFeeApiService } from "@/features/delivery-fee/deliveryFeeApiService";
 import { variantMasterApiService } from "@/features/variant-master/variantMasterApiService";
 
+import { deliveryZoneApiService } from "@/features/delivery-zones/deliveryZoneApiService";
+
 export const api = {
+  deliveryZoneApiService,
   categoryApiService,
   productApiService,
   authApiService,

@@ -26,6 +26,7 @@ interface ListArgs {
   search?: string;
   status?: string;
   sortBy?: string;
+  scheduledView?: string;
   sortOrder?: "asc" | "desc";
 }
 
@@ -175,6 +176,7 @@ export function applyOrderCreated(
   );
 
   for (const args of cachedArgs) {
+    if (args.scheduledView) continue;
     dispatch(
       orderApiService.util.updateQueryData(
         "getAllAdminOrders" as never,
@@ -198,6 +200,13 @@ export function applyOrderUpdated(
   );
 
   for (const args of cachedArgs) {
+    if (args.scheduledView) {
+      if (order?.scheduledDeliveryDate) {
+        // The server owns due-date sorting and payment/handoff membership.
+        void dispatch(orderApiService.endpoints.getAllAdminOrders.initiate(args, { subscribe: false, forceRefetch: true }));
+      }
+      continue;
+    }
     dispatch(
       orderApiService.util.updateQueryData(
         "getAllAdminOrders" as never,
@@ -221,6 +230,11 @@ export function applyOrderUpdated(
   );
   for (const args of detailArgs) {
     if ((args as { id?: string })?.id !== order?.id) continue;
+    if (order?.scheduledDeliveryDate) {
+      // The socket record does not carry admin handoff history.
+      void dispatch(orderApiService.endpoints.getAdminOrder.initiate(args, { subscribe: false, forceRefetch: true }));
+      continue;
+    }
     dispatch(
       orderApiService.util.updateQueryData(
         "getAdminOrder" as never,
