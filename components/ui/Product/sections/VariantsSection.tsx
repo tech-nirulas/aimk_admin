@@ -206,12 +206,20 @@ export default function VariantsSection() {
 
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <TextField select fullWidth size="small" label="Purchase mode"
-                      value={v.preorderOnly == null ? "inherit" : v.preorderOnly ? "preorder" : "standard"}
-                      onChange={(event) => setFieldValue(`variants.${index}.preorderOnly`,
-                        event.target.value === "inherit" ? null : event.target.value === "preorder")}
-                      helperText={(v.preorderOnly ?? values.preorderOnly) ? "Preorder only" : "Standard"}>
+                      value={v.preorderOnly ? "preorder" : v.preorderPaused ? "now" : v.preorderOnly == null ? "inherit" : "standard"}
+                      disabled={Boolean(values.preorderPaused && !values.preorderOnly)}
+                      onChange={(event) => {
+                        setFieldValue(`variants.${index}.preorderOnly`,
+                          event.target.value === "inherit" ? null : event.target.value === "preorder");
+                        setFieldValue(`variants.${index}.preorderPaused`, event.target.value === "now");
+                      }}
+                      helperText={values.preorderPaused
+                        ? values.preorderOnly ? "Later is paused by the product setting." : "Now only by product setting."
+                        : v.preorderOnly && v.preorderPaused ? "Later is paused for this variant. Switch modes to resume."
+                          : "Later requires an enabled category."}>
                       <MenuItem value="inherit">Inherit product setting</MenuItem>
-                      <MenuItem value="standard">Standard</MenuItem>
+                      <MenuItem value="now">Now only</MenuItem>
+                      <MenuItem value="standard">Now or Later</MenuItem>
                       <MenuItem value="preorder">Preorder only</MenuItem>
                     </TextField>
                   </Grid>
@@ -221,14 +229,6 @@ export default function VariantsSection() {
                       onChange={handleChange} slotProps={{ htmlInput: { min: 1, step: 1 } }}
                       helperText={Number(v.preorderLeadDays) > 7 ? "No dates fit within seven days" : "Leave blank to inherit"} />
                   </Grid>
-                  <Grid size={{ xs: 12, sm: 4 }}>
-                    <FormControlLabel
-                      control={<Switch size="small" checked={Boolean(v.preorderPaused || values.preorderPaused)}
-                        disabled={Boolean(values.preorderPaused)}
-                        onChange={(event) => setFieldValue(`variants.${index}.preorderPaused`, event.target.checked)} />}
-                      label={values.preorderPaused ? "Paused by product" : "Pause Later for this variant"} />
-                  </Grid>
-
                   <Grid size={{ xs: 12, sm: 9 }}>
                     <FormControlLabel
                       control={

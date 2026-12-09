@@ -4,13 +4,26 @@ type EndpointDefinitions = EndpointBuilder<any, any, any>;
 
 export type ScheduledView = "scheduled" | "handoff" | "informed" | "exceptions";
 
+export type CheckoutPaymentMode = "BOTH" | "ONLINE_ONLY" | "COD_ONLY";
+
+export interface CheckoutPaymentSettings {
+  mode: CheckoutPaymentMode;
+}
+
 export interface SchedulingSettings {
-  enabled: boolean;
   dailyCap: number;
   blockedDates: string[];
 }
 
 export const orderEndpoints = (builder: EndpointDefinitions) => ({
+  getCheckoutPaymentSettings: builder.query<{ data: CheckoutPaymentSettings }, void>({
+    query: () => ({ url: "order/admin/payment-settings" }),
+    providesTags: ["CheckoutPaymentSettings"],
+  }),
+  saveCheckoutPaymentSettings: builder.mutation<{ data: CheckoutPaymentSettings }, CheckoutPaymentSettings>({
+    query: (body) => ({ url: "order/admin/payment-settings", method: "PATCH", body }),
+    invalidatesTags: (_result, error) => error ? [] : ["CheckoutPaymentSettings"],
+  }),
   getSchedulingSettings: builder.query<{ data: SchedulingSettings }, void>({
     query: () => ({ url: "order/admin/scheduling-settings" }),
     providesTags: ["Order"],

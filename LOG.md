@@ -1,5 +1,12 @@
 # AIMK Admin Panel — Development Log
 
+## [2026-12-09] Angels checkout payment settings
+- Added Checkout payment methods to Orders with three modes and a notice when Cash on Delivery only pauses scheduled bookings.
+
+## [2026-12-09] Category eligibility for Later delivery
+- Added Scheduled delivery to category editing, including an inheritance option for subcategories.
+- Added explicit Now only, Now or Later, and Preorder only modes to product and variant editing. Orders retains the daily booking limit and blocked dates.
+
 ## [2026-11-18] Maintenance: Restore SeaweedFS Media Storage & Verification
 - Resolved 404 image serving issues for Categories (Cookies, Pastries, Cakes, etc.) by restoring volume files and LevelDB filer records from backup and merging recent media uploads.
 - Verified all 10 active category avatars now return HTTP 200 OK.

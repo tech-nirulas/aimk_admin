@@ -114,6 +114,8 @@ graph TD
 
 ## Scheduled Angels orders
 
-Orders includes a delivery-date queue, scheduling settings, and actions for outlet handoff, date changes, cancellation and refunds. The central admin marks an outlet informed after contacting it and can review the handoff history. Products includes preorder-only mode, variant overrides, preparation lead time and controls to pause new Later bookings.
+**Orders → Checkout payment methods** lets staff with order update-status permission choose online payment, Cash on Delivery, or both for new Angels orders. The dialog shows when Cash on Delivery only pauses scheduled bookings.
+
+Orders includes a delivery-date queue, daily booking limits, blocked dates, and actions for outlet handoff, date changes, cancellation and refunds. The central admin marks an outlet informed after contacting it and can review the handoff history. Categories controls Later eligibility and parent inheritance. Products and variants set Now only, Now or Later, or preorder only with optional preparation lead times.
 
 The Delivery Zones sidebar master manages zones, active Angels outlets, pincode lists, and primary and backup priority. The Team Users & Roles editor controls access through the existing delivery-zone permissions. Publish reviewed coverage in the master to apply it to the website header, Now and Later. The previous Orders-based coverage page redirects to Delivery Zones.

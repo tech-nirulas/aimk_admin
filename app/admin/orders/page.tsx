@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 import { usePermission } from "@/hooks/usePermission";
 import { PERMISSIONS } from "@aimk/permissions";
 import SchedulingSettingsDialog from "@/components/ui/Orders/SchedulingSettingsDialog";
+import CheckoutPaymentSettingsDialog from "@/components/ui/Orders/CheckoutPaymentSettingsDialog";
 import { deliveryDateKey, formatDeliveryDate, isScheduledOrderOpen } from "@/components/ui/Orders/scheduledOrders";
 import type { ScheduledView } from "@/features/order/orderEndpoints";
 import TableComponent from "@/components/common/DataTable";
@@ -41,6 +42,7 @@ export default function OrdersPage() {
   const { can } = usePermission();
   const [scheduledView, setScheduledView] = useState<ScheduledView | "">("");
   const [scheduleSettingsOpen, setScheduleSettingsOpen] = useState(false);
+  const [paymentSettingsOpen, setPaymentSettingsOpen] = useState(false);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState("");
@@ -344,10 +346,14 @@ export default function OrdersPage() {
           </TextField>
         )}
         {can(PERMISSIONS.ORDER.UPDATE_STATUS) && (
-          <Button onClick={() => setScheduleSettingsOpen(true)}>Scheduling settings</Button>
+          <>
+            <Button onClick={() => setScheduleSettingsOpen(true)}>Scheduling settings</Button>
+            <Button onClick={() => setPaymentSettingsOpen(true)}>Checkout payment methods</Button>
+          </>
         )}
       </Box>
       <SchedulingSettingsDialog open={scheduleSettingsOpen} onClose={() => setScheduleSettingsOpen(false)} />
+      {paymentSettingsOpen && <CheckoutPaymentSettingsDialog onClose={() => setPaymentSettingsOpen(false)} />}
       {/* Filters Section */}
       <Paper className="mb-4 p-4">
         <div className="flex gap-4 items-end flex-wrap">

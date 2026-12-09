@@ -3,28 +3,27 @@
 import { useState } from "react";
 import {
   Alert, Box, Button, Chip, CircularProgress, Dialog, DialogActions, DialogContent,
-  DialogTitle, FormControlLabel, Stack, Switch, TextField, Typography,
+  DialogTitle, Stack, TextField, Typography,
 } from "@mui/material";
 import { useGetSchedulingSettingsQuery, useSaveSchedulingSettingsMutation } from "@/features/order/orderApiService";
 import type { SchedulingSettings } from "@/features/order/orderEndpoints";
 import { formatDeliveryDate } from "./scheduledOrders";
 
 function SettingsForm({ settings, onClose }: { settings: SchedulingSettings; onClose: () => void }) {
-  const [enabled, setEnabled] = useState(settings.enabled);
   const [dailyCap, setDailyCap] = useState(String(settings.dailyCap));
   const [blockedDates, setBlockedDates] = useState(settings.blockedDates);
   const [newDate, setNewDate] = useState("");
   const [error, setError] = useState("");
   const [save, { isLoading }] = useSaveSchedulingSettingsMutation();
   const cap = Number(dailyCap);
-  const valid = dailyCap !== "" && Number.isInteger(cap) && cap >= (enabled ? 1 : 0);
+  const valid = dailyCap !== "" && Number.isInteger(cap) && cap >= 0;
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!valid) return;
     setError("");
     try {
-      await save({ enabled, dailyCap: cap, blockedDates }).unwrap();
+      await save({ dailyCap: cap, blockedDates }).unwrap();
       onClose();
     } catch (failure) {
       setError((failure as { data?: { message?: string } }).data?.message || "Could not save scheduling settings.");
@@ -36,11 +35,9 @@ function SettingsForm({ settings, onClose }: { settings: SchedulingSettings; onC
       <DialogContent>
         <Stack spacing={2}>
           {error && <Alert severity="error">{error}</Alert>}
-          <FormControlLabel label="Enable Later at checkout"
-            control={<Switch checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />} />
           <TextField label="Daily order limit" type="number" value={dailyCap}
             onChange={(event) => setDailyCap(event.target.value)} slotProps={{ htmlInput: { min: 0, step: 1 } }}
-            helperText="Applies across Angels. Each scheduled order uses one place." />
+            helperText="Applies across Angels. Set a positive limit to offer booking dates for eligible items." />
           <Typography variant="subtitle2">Blocked delivery dates</Typography>
           <Stack direction="row" spacing={1}>
             <TextField type="date" label="Date to block" size="small" value={newDate}

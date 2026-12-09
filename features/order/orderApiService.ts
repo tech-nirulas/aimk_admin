@@ -21,12 +21,14 @@ const baseQuery = fetchBaseQuery({
 export const orderApiService = createApi({
   reducerPath: "orderApiService",
   baseQuery,
-  tagTypes: ["Order"],
+  tagTypes: ["Order", "CheckoutPaymentSettings"],
   endpoints: orderEndpoints,
 });
 
 export const {
   useCreateOrderMutation,
+  useGetCheckoutPaymentSettingsQuery,
+  useSaveCheckoutPaymentSettingsMutation,
   useGetSchedulingSettingsQuery,
   useSaveSchedulingSettingsMutation,
   useChangeScheduledOrderMutation,

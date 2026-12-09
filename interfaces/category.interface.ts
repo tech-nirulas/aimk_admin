@@ -14,6 +14,7 @@ export interface Category {
   isActive: boolean;
   /** Parent categories only — controls appearance in the consumer Sub Navbar. */
   showInSubNavbar: boolean;
+  allowScheduledDelivery: boolean | null;
   parentId: string | null;
   typicalConsumption: string;
   preparationTime: string;

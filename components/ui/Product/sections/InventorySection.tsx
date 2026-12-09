@@ -71,16 +71,18 @@ export default function InventorySection() {
             Order availability
           </Typography>
           <TextField select size="small" fullWidth label="Purchase mode"
-            value={values.preorderOnly ? "preorder" : "standard"}
-            onChange={(event) => setFieldValue("preorderOnly", event.target.value === "preorder")}
-            helperText="For Angels products. Variants inherit this setting by default.">
-            <MenuItem value="standard">Standard</MenuItem>
+            value={values.preorderOnly ? "preorder" : values.preorderPaused ? "now" : "standard"}
+            onChange={(event) => {
+              setFieldValue("preorderOnly", event.target.value === "preorder");
+              setFieldValue("preorderPaused", event.target.value === "now");
+            }}
+            helperText={values.preorderOnly && values.preorderPaused
+              ? "Later is currently paused for this product. Select another mode and switch back to resume it."
+              : "Later requires an enabled category. Now only applies to every variant of this product."}>
+            <MenuItem value="now">Now only</MenuItem>
+            <MenuItem value="standard">Now or Later</MenuItem>
             <MenuItem value="preorder">Preorder only</MenuItem>
           </TextField>
-          <FormControlLabel
-            control={<Checkbox name="preorderPaused" checked={Boolean(values.preorderPaused)} onChange={handleChange} />}
-            label="Pause Later orders for this product and all variants"
-          />
           <FormControlLabel
             control={
               <Checkbox

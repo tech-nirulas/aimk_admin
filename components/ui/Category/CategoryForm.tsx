@@ -4,7 +4,7 @@ import ImageSpecHint from "@/components/common/ImageSpecHint";
 import MediaPickerModal, { MediaItem } from "@/components/ui/Media/MediaPickerModal";
 import { useToast } from "@/hooks/useToast";
 import { useFormDrawer } from "@/lib/FormDrawerProvider";
-import { Box, Button, CircularProgress, FormControlLabel, Grid, IconButton, Switch, Typography, useTheme } from "@mui/material";
+import { Box, Button, CircularProgress, FormControlLabel, Grid, IconButton, MenuItem, Switch, TextField, Typography, useTheme } from "@mui/material";
 import { Form, Formik } from "formik";
 import { useState } from "react";
 import { useSelector } from "react-redux";
@@ -53,6 +53,7 @@ export default function CategoryForm() {
     parentId: selectedCategory?.parentId || "",
     // New categories are opt-in: false unless the admin turns it on.
     showInSubNavbar: selectedCategory?.showInSubNavbar ?? false,
+    allowScheduledDelivery: selectedCategory?.allowScheduledDelivery ?? null,
   };
 
   const handleSubmit = async (values: CreateCategoryPayload) => {
@@ -239,6 +240,22 @@ export default function CategoryForm() {
                         })) || []),
                     ]}
                   />
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                  <Field name="allowScheduledDelivery">
+                    {({ field, form }: any) => (
+                      <TextField select size="small" fullWidth label="Scheduled delivery"
+                        value={field.value === true ? "allow" : field.value === false || !form.values.parentId ? "off" : "inherit"}
+                        onChange={(event) => form.setFieldValue(field.name,
+                          event.target.value === "inherit" ? null : event.target.value === "allow")}
+                        helperText="Controls Later at checkout for products in this category. Products and variants can narrow availability.">
+                        <MenuItem value="off">Now only</MenuItem>
+                        <MenuItem value="allow">Allow Now or Later</MenuItem>
+                        {form.values.parentId && <MenuItem value="inherit">Inherit parent category</MenuItem>}
+                      </TextField>
+                    )}
+                  </Field>
                 </Grid>
 
                 {/*
